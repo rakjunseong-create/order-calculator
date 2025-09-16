@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주문 수량 계산기</title>
+  <style>
+    body {
+      font-family: '맑은 고딕', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f9f9f9;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .calculator {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .calculator h2 {
+      margin-bottom: 20px;
+      font-size: 5vw; /* 화면 너비에 따라 자동 조정 */
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      font-size: 3.5vw;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 4vw;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      font-size: 4.5vw;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 5vw;
+      font-weight: bold;
+      color: #2e7d32;
+      background: #e8f5e9;
+      border: 2px solid #4CAF50;
+      word-break: keep-all;
+    }
+    .result span {
+      font-size: 9vw;
+      color: #1b5e20;
+      display: block;
+      margin-top: 10px;
+    }
+    @media (min-width: 768px) {
+      /* 태블릿/PC 화면에서는 글자 크기 고정 */
+      .calculator h2 { font-size: 22px; }
+      label { font-size: 14px; }
+      input { font-size: 16px; }
+      button { font-size: 18px; }
+      .result { font-size: 22px; }
+      .result span { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>주문 수량 계산기</h2>
+    
+    <label>가로 길이 (mm)</label>
+    <input type="number" id="width" placeholder="예: 750">
+    
+    <label>세로 길이 (mm)</label>
+    <input type="number" id="height" placeholder="예: 500">
+    
+    <label>필요 수량 (장)</label>
+    <input type="number" id="qty" placeholder="예: 3">
+    
+    <button onclick="calc()">계산하기</button>
+    <div class="result" id="result">결과가 여기에 표시됩니다.</div>
+  </div>
+
+  <script>
+    function calc() {
+      let width = parseFloat(document.getElementById("width").value) || 0;
+      let height = parseFloat(document.getElementById("height").value) || 0;
+      let qty = parseInt(document.getElementById("qty").value) || 0;
+
+      // mm → 단위 변환 (예: 750mm → 7.5)
+      let w_num = width / 100;
+      let h_num = height / 100;
+
+      // 계산식: (가로 × 세로 × 장수)
+      let orderQtyRaw = w_num * h_num * qty;
+
+      // 주문 수량 (소수점 올림)
+      let orderQty = Math.ceil(orderQtyRaw);
+
+      document.getElementById("result").innerHTML =
+        `최종 주문 수량<span>${orderQty}</span>`;
+    }
+  </script>
+</body>
+</html>
